@@ -3,261 +3,382 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Estúdio – organização e roteiros para videomakers</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Palavra">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230b0b0d'/%3E%3Cpath d='M90 40v100M50 80h80' stroke='%23E3B05B' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Palavra</title>
 <style>
-:root{--bg:#f3f4f6;--pn:#fff;--ink:#12161c;--mut:#5f6b7a;--ac:#f5a524;--acf:#1a1203;--ln:#dfe3e8;--pg:#fff;--hd:"Avenir Next Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1319;--pn:#171c24;--ink:#eef1f5;--mut:#97a2b3;--ln:#262d38;--pg:#1a2029}}
+:root{--bg:#0b0b0d;--card:#242427;--deep:#000;--ink:#f4f1ee;--soft:#9b958e;--line:#34343a;--gold:#E3B05B;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:light){:root{--bg:#f4f1ee;--card:#fff;--deep:#ebe6e0;--ink:#1c1b1a;--soft:#6f6a64;--line:#ddd6ce;--gold:#9A6A14;color-scheme:light}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--ln);background:var(--pn);border-radius:12px;padding:10px 14px;min-height:44px;max-width:100%}
-button{cursor:pointer;transition:transform .12s}
-button:active{transform:scale(.97)}
-button.p{background:var(--ac);color:var(--acf);border-color:var(--ac);font-weight:700}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--pn);border-bottom:1px solid var(--ln)}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:8px;background:repeating-linear-gradient(135deg,var(--ink) 0 12px,transparent 12px 24px);pointer-events:none}
-.logo{width:28px;height:28px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-header strong{font:700 1.45rem var(--hd);letter-spacing:.01em}
-header span{flex:1;color:var(--mut);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cfg{min-height:38px;padding:6px 14px;font-size:.9rem}
-main{max-width:760px;margin:0 auto;padding:28px 16px 120px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--pn);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:3}
-nav button{flex:1;border:0;border-radius:0;background:none;min-height:60px;padding:8px 4px;color:var(--mut);font-size:.74rem}
-nav button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--ac)}
-.ico{width:24px;height:24px;display:block;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-h2,h3{margin:0}
-h2{font:700 1.75rem/1.1 var(--hd);letter-spacing:.01em}
-h3{font-size:1rem}
-.bar{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
-.bar:first-child{margin-top:0}
-.bar h2,.bar h3{flex:1}
-.card{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin-bottom:10px}
-.card b{font-size:1.02rem}
-.card span{color:var(--mut);font-size:.88rem}
-details.card summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
-details.card summary b{flex:1}
-details.card[open] summary{margin-bottom:12px}
-.card .tag,.tag{font-size:.74rem;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap;font-weight:600}
-.s0{background:#667080}.s1{background:#2f6fdd}.s2{background:#a86a00}.s3{background:#7c4dff}.s4{background:#1f9d55}
-.page{font-family:"Courier Prime","Courier New",ui-monospace,monospace;background:var(--pg);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:4px 12px 12px 4px;padding:16px;line-height:1.65;white-space:pre-wrap;font-size:.9rem;overflow-wrap:anywhere}
-.note{white-space:pre-wrap;color:var(--mut);padding:2px 2px 6px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
-.big button{flex:1}
-.ev{display:flex;align-items:center;gap:12px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin-bottom:8px}
-.ev div{flex:1;display:flex;flex-direction:column}
-.ev span{color:var(--mut);font-size:.85rem}
-.ev.done{opacity:.5}.ev.done b{text-decoration:line-through}
-.ev input{width:24px;height:24px;min-height:0;padding:0;accent-color:var(--ac)}
-.ev button{min-height:36px;padding:4px 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.grid label:nth-child(-n+2){grid-column:1/-1}
-label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--mut);margin-top:14px}
-label>*{color:var(--ink)}
-.empty,.foot{color:var(--mut)}
-.btn{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--ln);background:var(--pn);border-radius:12px;padding:10px 14px;cursor:pointer;margin:0;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 14px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-.stats[hidden]{display:none}
-.stat{display:flex;flex-direction:column;align-items:center;padding:12px 2px;border-right:1px solid var(--ln);font-size:.7rem;color:var(--mut)}
-.stat:last-child{border:0}
-.stat b{font:700 1.7rem/1 var(--hd);color:var(--ink);margin-bottom:2px}
-.quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.quick button{white-space:nowrap}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.chip{border-radius:99px;padding:4px 12px;font-size:.8rem;min-height:34px}
-.chip.on,.seg .on{background:var(--ac);color:var(--acf);border-color:var(--ac);font-weight:600}
-.seg{display:flex}.seg button{border-radius:0;padding:6px 14px;min-height:38px}.seg button:first-child{border-radius:12px 0 0 12px}.seg button:last-child{border-radius:0 12px 12px 0}
-.board{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.col{min-width:230px;flex:1;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px;scroll-snap-align:start}
-.col h4{margin:2px 4px 10px;font-size:.9rem;display:flex;justify-content:space-between}
-.kc{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;margin-bottom:8px}
-.kc b{display:block;font-size:.92rem;margin-bottom:8px;overflow-wrap:anywhere}
-.kc div{display:flex;gap:6px}.kc button{padding:3px 10px;flex:1;min-height:38px}
-#fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:18px;font-size:1.9rem;line-height:1;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:4}
-#fm{position:fixed;right:16px;bottom:calc(144px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:8px;z-index:4}
-#fm.on{display:flex}
-#fm button{box-shadow:0 4px 12px rgba(0,0,0,.25)}
-dialog{border:1px solid var(--ln);border-radius:18px;background:var(--pn);color:var(--ink);width:min(460px,92vw);padding:18px}
-dialog::backdrop{background:rgba(5,8,12,.55)}
-dialog textarea,dialog input,dialog select{width:100%}
-dialog p.r{text-align:right;margin:16px 0 0}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
-#toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+main{max-width:560px;margin:0 auto;padding:12px 18px 130px}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+header b{font-size:20px}
+.pill{background:var(--card);border-radius:20px;padding:8px 14px;font-weight:700;color:var(--gold);border:0}
+.week{display:flex;justify-content:space-between;margin:6px 4px 18px}
+.week span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--soft)}
+.week .ok{background:var(--gold);color:var(--deep)}
+.week .hoje{outline:2px solid var(--gold);outline-offset:2px}
+.date{color:var(--soft);margin:0}
+h1{font-size:28px;line-height:1.2;margin:4px 0 16px}
+h2{font-size:20px;margin:6px 0 14px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:12px}
+.card p{margin:0}
+.verse{font-size:25px;line-height:1.4;margin:6px 0 10px!important}
+.ref{color:var(--gold);font-weight:700;font-size:17px;margin-bottom:14px!important}
+.soft{color:var(--soft)}
+button,a.btn{font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:10px 14px;text-decoration:none;cursor:pointer;display:inline-block}
+button.on{border-color:var(--gold);color:var(--gold)}
+button.main{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:700}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+textarea,input[type=text],input:not([type]){width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+textarea{min-height:120px;margin-top:8px;resize:vertical}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:10px}
+.item a{color:var(--ink);font-weight:600;text-decoration:none;flex:1}
+.item small{display:block;color:var(--soft);font-weight:400}
+.x{padding:6px 10px;color:var(--soft);border:0}
+.seg{display:flex;background:var(--card);border-radius:30px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;border-radius:26px;padding:12px;color:var(--soft);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.livro{display:block;width:100%;text-align:left;background:var(--deep);border:0;border-radius:18px;padding:20px 18px;margin-bottom:10px;font-weight:700}
+.caps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.caps button{background:var(--card);border:0;padding:16px 0;font-weight:700}
+.leitor p{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:19px;line-height:1.6;margin:0 0 10px}
+.leitor sup{color:var(--gold);font:700 12px -apple-system,system-ui,sans-serif}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sec{display:none}.sec.show{display:block}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;background:var(--card);border-radius:32px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+nav button{flex:1;border:0;border-radius:26px;padding:9px 0 7px;color:var(--soft);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button[aria-current="true"]{background:var(--deep);color:var(--gold);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<header><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3z"/><path d="M3 10l2-5.5 4 1.2-2 4.3M9 5.7l4 1.2-2 4.3M13 6.9l4 1.2-2 4.3M17 8.1l3.5 1-1.5 3.9"/></svg><strong>Estúdio</strong><span>para videomakers</span><button id="cfg" type="button" aria-label="Ajustes de IA">Ajustes</button></header>
-<main id="v"></main>
+<main>
+<header>
+  <span class="pill" id="seq"></span>
+  <b>Palavra</b>
+  <button class="pill" id="irfav" aria-label="Ver favoritos">Favoritos</button>
+</header>
+
+<section id="hoje" class="sec show">
+  <div class="week" id="semana" aria-label="Dias da semana"></div>
+  <p class="date" id="data"></p>
+  <h1 class="serif">Palavra de hoje</h1>
+  <div class="card">
+    <p class="soft">Versículo do dia</p>
+    <p class="verse serif" id="texto"></p>
+    <p class="ref serif" id="ref"></p>
+    <div class="row">
+      <button class="main" id="lerv">Ler o capítulo</button>
+      <button id="fav">Favoritar</button>
+      <button id="outro">Outro</button>
+    </div>
+  </div>
+  <div class="card">
+    <p class="soft">Leitura para aprender</p>
+    <p style="font-size:22px;font-weight:700;margin:4px 0" id="lnome"></p>
+    <p class="soft" id="lprog" style="margin-bottom:14px"></p>
+    <div class="row"><button class="main" id="ller">Ler agora</button><button id="lok">Marcar como lida</button></div>
+  </div>
+  <div class="card">
+    <p style="font-weight:700;margin-bottom:10px">Diário de hoje</p>
+    <button id="irdiario">Escrever no diário</button>
+  </div>
+</section>
+
+<section id="diario" class="sec">
+  <h2>Diário</h2>
+  <p class="soft" style="margin:0">O que Deus falou ao seu coração hoje?</p>
+  <textarea id="nota" aria-label="Anotação de hoje" placeholder="Escreva aqui"></textarea>
+  <h2 style="margin-top:26px">Dias anteriores</h2>
+  <div id="antigas"></div>
+</section>
+
+<section id="biblia" class="sec">
+  <div id="lista">
+    <h2>Bíblia</h2>
+    <div class="seg"><button id="tat" aria-pressed="true">Antigo Testamento</button><button id="tnt" aria-pressed="false">Novo Testamento</button></div>
+    <input id="busca" aria-label="Pesquisar livro" placeholder="Pesquisar livro" style="margin-bottom:12px">
+    <div id="livros"></div>
+  </div>
+  <div id="caps" hidden>
+    <button id="vlista">Voltar</button>
+    <h2 id="ctit" style="margin-top:14px"></h2>
+    <div class="caps" id="capg"></div>
+  </div>
+  <div id="leitor" class="leitor" hidden>
+    <button id="vcaps">Voltar</button>
+    <h2 id="ltit" style="margin-top:14px"></h2>
+    <div id="ltxt"></div>
+    <div class="row" style="margin-top:16px"><button id="lant">Anterior</button><button id="lprox" class="main">Próximo</button></div>
+    <p class="soft" style="margin-top:14px;font-size:13px">Texto: Almeida (via bible-api.com).</p>
+  </div>
+</section>
+
+<section id="pregacoes" class="sec">
+  <h2>Pregações</h2>
+  <div class="player" id="player" hidden><iframe id="yt" title="Pregação" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p id="atual" class="soft"></p>
+  <div id="vlist"></div>
+  <h2 style="margin-top:24px">Adicionar pregação</h2>
+  <input id="vlink" aria-label="Link do YouTube" placeholder="Cole o link do YouTube">
+  <input id="vnome" aria-label="Nome" placeholder="Nome (ex.: Pregação sobre fé)" style="margin-top:8px">
+  <button id="vadd" class="main" style="margin-top:10px">Adicionar</button>
+  <p id="verro" class="soft" role="alert"></p>
+  <p class="soft">No YouTube, toque em Compartilhar e copie o link. Funciona com vídeo ou lista de reprodução. Alguns vídeos não permitem ser exibidos fora do YouTube.</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=prega%C3%A7%C3%A3o">Procurar pregações no YouTube</a>
+</section>
+
+<section id="esbocos" class="sec">
+  <h2>Esboços de pregação</h2>
+  <div id="esblist"></div>
+  <button id="esbnovo" class="main">Novo esboço</button>
+  <div id="esbform" hidden>
+    <input id="et" aria-label="Título" placeholder="Título da pregação">
+    <input id="eb" aria-label="Texto base" placeholder="Texto base (ex.: João 3:16-21)" style="margin-top:8px">
+    <textarea id="ep" aria-label="Pontos principais" placeholder="Introdução&#10;1. Primeiro ponto&#10;2. Segundo ponto&#10;3. Terceiro ponto"></textarea>
+    <textarea id="ea" aria-label="Aplicação e conclusão" placeholder="Aplicação e conclusão" style="min-height:90px"></textarea>
+    <div class="row" style="margin-top:10px"><button id="esalvar" class="main">Salvar</button><button id="ecopiar">Copiar texto</button><button id="ecancel">Cancelar</button></div>
+  </div>
+</section>
+
+<section id="favoritos" class="sec">
+  <h2>Favoritos</h2>
+  <div id="favs"></div>
+</section>
+</main>
+
 <nav>
-  <button data-t="clientes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Clientes</button>
-  <button data-t="gerador"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>Roteiros</button>
-  <button data-t="lib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Biblioteca</button>
-  <button data-t="agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</button>
+  <button data-t="hoje" aria-current="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Hoje</button>
+  <button data-t="diario"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Diário</button>
+  <button data-t="biblia"><svg viewBox="0 0 24 24"><path d="M12 6v13M12 6C10 4.5 6 4.5 3 5v13c3-.5 7-.5 9 1 2-1.5 6-1.5 9-1V5c-3-.5-7-.5-9 1z"/></svg>Bíblia</button>
+  <button data-t="pregacoes"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Pregações</button>
+  <button data-t="esbocos"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Esboços</button>
 </nav>
-<dialog id="dlg"></dialog>
-<div id="fm"><button data-a="newc">Novo cliente</button><button data-a="qr">Novo roteiro</button><button data-a="newe">Novo agendamento</button></div>
-<button id="fab" class="p" data-a="fab" type="button" aria-label="Criar novo">+</button>
-<div id="toast" role="status"></div>
 
 <script>
-const $=s=>document.querySelector(s), LS="estudio-v1";
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const L=a=>a.map(x=>[x,x]);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const fd=d=>d?d.split("-").reverse().join("/"):"";
-const ST=["Ideia","Roteiro","Gravado","Editado","Entregue"], TONS=["Profissional","Descontraído","Emocional","Inspirador","Bem-humorado"];
-const LIB=[
-{n:"Reels / TikTok",d:"15 a 45 s, vertical 9:16",e:["Gancho nos 3 primeiros segundos","Problema ou promessa","Demonstração rápida","Prova ou virada","Chamada para ação"],g:["Ninguém te conta isso sobre ___","3 erros que deixam ___ com cara de amador","Fiz ___ em 24 horas, olha o resultado"],c:["Gravar em 9:16","Legenda na tela para quem assiste sem som","Plano de abertura forte e já em movimento"]},
-{n:"Vídeo institucional",d:"60 a 120 s",e:["Abertura com a imagem mais marcante da empresa","Quem somos e o que fazemos","Bastidores e pessoas","Diferenciais com prova (números, clientes)","Encerramento com marca e contato"],g:["Tudo começou com uma ideia: ___","Por trás de ___ existem pessoas que ___"],c:["Autorização de uso de imagem","Planos de apoio (cutaways) dos ambientes","Entrevista com áudio limpo (lapela)"]},
-{n:"Casamento / evento",d:"teaser de 60 s ou filme de 3 a 8 min",e:["Preparativos e detalhes","Chegada e cerimônia","Votos e emoções","Festa e momentos espontâneos","Encerramento com o plano mais simbólico"],g:["O dia em que ___ disse sim","Os detalhes que só quem viveu esse dia entende"],c:["Alinhar o roteiro do dia com o cerimonial","Baterias e cartões extras","Captar o áudio dos votos"]},
-{n:"Clipe musical",d:"3 a 4 min",e:["Conceito visual ligado à letra","Plano de abertura que define o clima","Cenas de performance","Cenas narrativas ou simbólicas","Clímax no refrão final"],g:["Uma única locação, três atmosferas","A história contada de trás para frente"],c:["Playback e referência de BPM","Storyboard aprovado","Lista de figurino e arte"]},
-{n:"Mini documentário",d:"5 a 15 min",e:["Pergunta central","Apresentação do personagem","Conflito ou obstáculo","Transformação","Reflexão final"],g:["Quem é ___ quando ninguém está olhando?","O que acontece quando ___ decide ___"],c:["Roteiro de perguntas da entrevista","Imagens de cobertura (B-roll)","Termo de cessão de imagem"]},
-{n:"Depoimento / entrevista",d:"1 a 3 min",e:["Apresentação (nome e função)","Situação antes","O que mudou","Resultado concreto","Recomendação"],g:["Antes de ___, eu achava que ___","O que mais me surpreendeu em ___ foi ___"],c:["Duas câmeras ou dois ângulos","Fundo e luz definidos","Perguntas enviadas com antecedência"]}];
-const PROV={groq:["https://api.groq.com/openai/v1/chat/completions","llama-3.3-70b-versatile"],gemini:["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions","gemini-2.0-flash"],openrouter:["https://openrouter.ai/api/v1/chat/completions","meta-llama/llama-3.3-70b-instruct:free"]};
+const VERSOS=[
+["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.","João 3:16"],
+["Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai, senão por mim.","João 14:6"],
+["O Senhor é o meu pastor, nada me faltará.","Salmos 23:1"],
+["Posso todas as coisas em Cristo que me fortalece.","Filipenses 4:13"],
+["Esforça-te, e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor teu Deus é contigo, por onde quer que andares.","Josué 1:9"],
+["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.","Mateus 11:28"],
+["Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.","Provérbios 3:5"],
+["Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo.","Isaías 41:10"],
+["Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.","Salmos 119:105"],
+["Mas buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.","Mateus 6:33"],
+["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.","Salmos 46:1"],
+["Agora, pois, permanecem a fé, a esperança e o amor, estes três, mas o maior destes é o amor.","1 Coríntios 13:13"],
+["Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperais.","Jeremias 29:11"]
+];
+// nome|nome em inglês (para a API)|capítulos. Os 39 primeiros são do Antigo Testamento.
+const LIV=("Gênesis|Genesis|50;Êxodo|Exodus|40;Levítico|Leviticus|27;Números|Numbers|36;Deuteronômio|Deuteronomy|34;Josué|Joshua|24;Juízes|Judges|21;Rute|Ruth|4;1 Samuel|1 Samuel|31;2 Samuel|2 Samuel|24;1 Reis|1 Kings|22;2 Reis|2 Kings|25;1 Crônicas|1 Chronicles|29;2 Crônicas|2 Chronicles|36;Esdras|Ezra|10;Neemias|Nehemiah|13;Ester|Esther|10;Jó|Job|42;Salmos|Psalms|150;Provérbios|Proverbs|31;Eclesiastes|Ecclesiastes|12;Cantares|Song of Solomon|8;Isaías|Isaiah|66;Jeremias|Jeremiah|52;Lamentações|Lamentations|5;Ezequiel|Ezekiel|48;Daniel|Daniel|12;Oseias|Hosea|14;Joel|Joel|3;Amós|Amos|9;Obadias|Obadiah|1;Jonas|Jonah|4;Miqueias|Micah|7;Naum|Nahum|3;Habacuque|Habakkuk|3;Sofonias|Zephaniah|3;Ageu|Haggai|2;Zacarias|Zechariah|14;Malaquias|Malachi|4;"+
+"Mateus|Matthew|28;Marcos|Mark|16;Lucas|Luke|24;João|John|21;Atos|Acts|28;Romanos|Romans|16;1 Coríntios|1 Corinthians|16;2 Coríntios|2 Corinthians|13;Gálatas|Galatians|6;Efésios|Ephesians|6;Filipenses|Philippians|4;Colossenses|Colossians|4;1 Tessalonicenses|1 Thessalonians|5;2 Tessalonicenses|2 Thessalonians|3;1 Timóteo|1 Timothy|6;2 Timóteo|2 Timothy|4;Tito|Titus|3;Filemom|Philemon|1;Hebreus|Hebrews|13;Tiago|James|5;1 Pedro|1 Peter|5;2 Pedro|2 Peter|3;1 João|1 John|5;2 João|2 John|1;3 João|3 John|1;Judas|Jude|1;Apocalipse|Revelation|22").split(";").map(x=>{const[n,e,c]=x.split("|");return{n,e,c:+c}});
+const JOAO=LIV.findIndex(l=>l.e==="John");
 
-let S={clients:[],items:[],events:[],cfg:{prov:"groq",key:"",mod:""}};
-try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||"{}"))}catch{}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{toast("Não foi possível salvar neste navegador")}};
-let V={tab:"clientes",cid:null,g:{f:LIB[0].n,t:TONS[0],d:"",s:"",c:"",out:""}};
-const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||"Sem cliente";
-const byDate=(a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||""));
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
-function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hoje=new Date(),chave=ymd(hoje);
+const diaDoAno=Math.floor((hoje-new Date(hoje.getFullYear(),0,0))/864e5);
 
-function form(title,fields,vals,cb,note){
- const d=$("#dlg");
- d.innerHTML='<form method="dialog"><strong>'+title+'</strong>'+fields.map(f=>{
-  const v=vals[f.k]==null?"":vals[f.k];let i;
-  if(f.t==="textarea")i='<textarea name="'+f.k+'" rows="6">'+esc(v)+'</textarea>';
-  else if(f.t==="select")i='<select name="'+f.k+'">'+f.o.map(o=>'<option value="'+esc(o[0])+'"'+(o[0]==v?" selected":"")+'>'+esc(o[1])+'</option>').join("")+'</select>';
-  else i='<input name="'+f.k+'" type="'+(f.t||"text")+'" value="'+esc(v)+'">';
-  return '<label>'+f.l+i+'</label>'}).join("")+(note?'<small class="empty">'+note+'</small>':"")+'<p class="r"><button value="x">Cancelar</button> <button class="p" value="ok">Salvar</button></p></form>';
- d.returnValue="";
- d.onclose=()=>{if(d.returnValue==="ok"){const o={};new FormData(d.querySelector("form")).forEach((v,k)=>o[k]=v);cb(o)}};
- d.showModal();
+function ir(t){
+  $$(".sec").forEach(s=>s.classList.toggle("show",s.id===t));
+  $$("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t));
+  window.scrollTo(0,0);
 }
-const CF=[{k:"name",l:"Nome do cliente"},{k:"brief",l:"Briefing (objetivo, público, tom de voz)",t:"textarea"}];
-const IF=[{k:"title",l:"Título"},{k:"tipo",l:"Tipo",t:"select",o:L(["Ideia","Roteiro","Tarefa"])},{k:"status",l:"Status",t:"select",o:L(ST)},{k:"body",l:"Conteúdo ou roteiro",t:"textarea"}];
-const EF=()=>[{k:"title",l:"Título"},{k:"tipo",l:"Tipo",t:"select",o:L(["Gravação","Edição","Entrega","Reunião"])},{k:"cid",l:"Cliente",t:"select",o:S.clients.map(c=>[c.id,c.name])},{k:"date",l:"Data",t:"date"},{k:"time",l:"Hora",t:"time"}];
+$$("nav button").forEach(b=>b.onclick=()=>ir(b.dataset.t));
+$("#irfav").onclick=()=>ir("favoritos");
+$("#irdiario").onclick=()=>ir("diario");
 
-function itemCard(i){return '<details class="card"><summary><b>'+esc(i.title)+'</b><span class="tag s'+ST.indexOf(i.status)+'">'+esc(i.status)+'</span></summary><div class="page">'+(esc(i.body)||"(vazio)")+'</div><div class="chips">'+ST.map(s=>'<button class="chip'+(i.status===s?" on":"")+'" data-a="st" data-id="'+i.id+'" data-v="'+s+'">'+s+'</button>').join("")+'</div><p class="acts"><button data-a="edi" data-id="'+i.id+'">Editar</button><button data-a="cpi" data-id="'+i.id+'">Copiar</button><button data-a="deli" data-id="'+i.id+'">Excluir</button></p></details>'}
-function evRow(e,withC){return '<div class="ev'+(e.done?" done":"")+'"><input type="checkbox" data-a="tg" data-id="'+e.id+'"'+(e.done?" checked":"")+' aria-label="Concluído"><div><b>'+esc(e.title)+'</b><span>'+esc(e.tipo)+', '+fd(e.date)+(e.time?' às '+e.time:"")+(withC?', '+esc(cn(e.cid)):"")+'</span></div><button data-a="ede" data-id="'+e.id+'">Editar</button></div>'}
+// Sequência e semana
+let dias=load("dias",[]);
+if(!dias.includes(chave)){dias.push(chave);save("dias",dias)}
+function sequencia(){let n=0,d=new Date();while(dias.includes(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function semana(){
+  const el=$("#semana");el.innerHTML="";
+  const seg=new Date(hoje);seg.setDate(hoje.getDate()-((hoje.getDay()+6)%7));
+  ["S","T","Q","Q","S","S","D"].forEach((l,i)=>{
+    const d=new Date(seg);d.setDate(seg.getDate()+i);const k=ymd(d);
+    const s=document.createElement("span");s.textContent=l;
+    if(dias.includes(k))s.classList.add("ok");
+    if(k===chave)s.classList.add("hoje");
+    el.appendChild(s);
+  });
+}
+const n=sequencia();$("#seq").textContent=n+(n===1?" dia":" dias");
+$("#data").textContent=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
 
-function vClientes(){
- if(V.cid)return vCliente();
- const q=(V.q||"").toLowerCase();
- return dash()+'<div class="bar"><h2>Clientes</h2><button class="p" data-a="newc">Novo cliente</button></div>'+(S.clients.length>3?'<input id="q" type="search" placeholder="Buscar cliente" value="'+esc(V.q||"")+'" style="width:100%;margin-bottom:8px">':"")+
- (S.clients.length?S.clients.filter(c=>c.name.toLowerCase().includes(q)).map(c=>{const n=S.items.filter(i=>i.cid===c.id).length,e=S.events.filter(x=>x.cid===c.id&&!x.done&&x.date>=today()).length;
-  return '<button class="card" data-a="openc" data-id="'+c.id+'"><b>'+esc(c.name)+'</b><span>'+n+' conteúdos, '+e+' agendamentos próximos</span></button>'}).join(""):
-  '<p class="empty">Crie seu primeiro cliente para guardar briefing, roteiros e datas no mesmo lugar.</p>')+
- '<p class="foot">Seus dados ficam só neste navegador. Faça backup de vez em quando.</p><div class="acts"><button data-a="bk">Exportar backup</button><label class="btn">Importar backup<input type="file" id="imp" accept=".json" hidden></label></div>';
+// Versículo do dia
+let idx=load("idx:"+chave,diaDoAno%VERSOS.length);
+function mostrar(){
+  const [t,r]=VERSOS[idx];
+  $("#texto").textContent="“"+t+"”";$("#ref").textContent=r;
+  const on=load("favs",[]).some(f=>f.r===r);
+  $("#fav").textContent=on?"Favoritado":"Favoritar";$("#fav").classList.toggle("on",on);
 }
-function vCliente(){
- const c=S.clients.find(x=>x.id===V.cid);if(!c){V.cid=null;return vClientes()}
- const its=S.items.filter(i=>i.cid===c.id),evs=S.events.filter(e=>e.cid===c.id).sort(byDate);
- return '<div class="bar"><button data-a="back">Voltar</button><h2>'+esc(c.name)+'</h2><button data-a="editc" data-id="'+c.id+'">Editar</button></div>'+
- '<div class="note">'+(esc(c.brief)||"Sem briefing ainda. Toque em Editar para registrar objetivo, público e tom de voz.")+'</div>'+
- '<div class="bar"><h3>Conteúdos</h3><div class="seg"><button data-a="vw" data-v="lista" class="'+(V.vw==="quadro"?"":"on")+'">Lista</button><button data-a="vw" data-v="quadro" class="'+(V.vw==="quadro"?"on":"")+'">Quadro</button></div><button class="p" data-a="newi" data-id="'+c.id+'">Novo conteúdo</button></div>'+(V.vw==="quadro"&&its.length?board(its):its.map(itemCard).join("")||'<p class="empty">Nenhum conteúdo ainda. Gere um roteiro na aba Roteiros e salve aqui.</p>')+
- '<div class="bar"><h3>Agenda</h3><button class="p" data-a="newe" data-id="'+c.id+'">Novo agendamento</button></div>'+(evs.map(e=>evRow(e,false)).join("")||'<p class="empty">Nenhum agendamento.</p>')+
- '<div class="acts"><button data-a="delc" data-id="'+c.id+'">Excluir cliente</button></div>';
-}
-function vGerador(){
- const g=V.g;
- return '<div class="bar"><h2>Gerador de roteiros</h2></div><div class="grid">'+
- '<label>Cliente<select id="g_c"><option value="">Nenhum</option>'+S.clients.map(c=>'<option value="'+c.id+'"'+(g.c===c.id?" selected":"")+'>'+esc(c.name)+'</option>').join("")+'</select></label>'+
- '<label>Formato<select id="g_f">'+LIB.map(f=>'<option'+(g.f===f.n?" selected":"")+'>'+f.n+'</option>').join("")+'</select></label>'+
- '<label>Duração<input id="g_d" value="'+esc(g.d)+'" placeholder="ex.: 30 s"></label>'+
- '<label>Tom<select id="g_t">'+TONS.map(t=>'<option'+(g.t===t?" selected":"")+'>'+t+'</option>').join("")+'</select></label></div>'+
- '<label>Tema ou assunto<textarea id="g_s" rows="3" placeholder="Ex.: lançamento da coleção de verão de uma loja de roupas">'+esc(g.s)+'</textarea></label>'+
- '<div class="acts big"><button class="p" data-a="gai">Gerar com IA</button><button data-a="goff">Modelo offline</button></div>'+
- (g.out?'<div class="bar"><h3>Resultado</h3></div><div class="page">'+esc(g.out)+'</div><div class="acts big"><button class="p" data-a="gsv">Salvar no cliente</button><button data-a="gcp">Copiar</button></div>':"");
-}
-function vLib(){
- return '<div class="bar"><h2>Biblioteca</h2></div>'+LIB.map((f,i)=>'<details class="card"><summary><b>'+f.n+'</b><span>'+f.d+'</span></summary><div class="page">ESTRUTURA\n'+f.e.map((x,j)=>(j+1)+". "+x).join("\n")+'\n\nGANCHOS\n'+f.g.map(x=>"- "+esc(x)).join("\n")+'\n\nCHECKLIST\n'+f.c.map(x=>"[ ] "+x).join("\n")+'</div><p class="acts"><button class="p" data-a="uselib" data-id="'+i+'">Usar no gerador</button></p></details>').join("");
-}
-function vAgenda(){
- const t=today(),all=S.events.slice().sort(byDate),up=all.filter(e=>e.date>=t&&!e.done),past=all.filter(e=>!(e.date>=t&&!e.done)).reverse();
- return '<div class="bar"><h2>Agenda</h2><button class="p" data-a="newe">Novo agendamento</button></div>'+
- (up.map(e=>evRow(e,true)).join("")||'<p class="empty">Nada agendado. Adicione gravações, entregas e reuniões.</p>')+
- (all.length?'<div class="acts"><button data-a="ics">Exportar para o calendário (.ics)</button></div>':"")+
- (past.length?'<div class="bar"><h3>Concluídos e passados</h3></div>'+past.map(e=>evRow(e,true)).join(""):"");
-}
-function render(){
- $("#fab").hidden=V.tab==="gerador";
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===V.tab));
- $("#v").innerHTML={clientes:vClientes,gerador:vGerador,lib:vLib,agenda:vAgenda}[V.tab]();
-}
-
-function readG(){const g=V.g,q=id=>$(id)?$(id).value:"";if(!$("#g_f"))return g;Object.assign(g,{c:q("#g_c"),f:q("#g_f"),d:q("#g_d"),t:q("#g_t"),s:q("#g_s")});return g}
-function offline(g){const f=LIB.find(x=>x.n===g.f),t=g.s.trim()||"seu tema";
- return "TÍTULO: "+t+"\nFORMATO: "+f.n+" ("+(g.d||f.d)+")\nTOM: "+g.t+(g.c?"\nCLIENTE: "+cn(g.c):"")+"\n\nGANCHOS POSSÍVEIS\n"+f.g.map(x=>"- "+x.replace("___",t)).join("\n")+"\n\nROTEIRO (IMAGEM | ÁUDIO)\n"+f.e.map((s,i)=>(i+1)+". "+s+"\n   IMAGEM: \n   ÁUDIO: ").join("\n")+"\n\nCHECKLIST DE GRAVAÇÃO\n"+f.c.map(x=>"[ ] "+x).join("\n")}
-async function ai(p){
- const P=PROV[S.cfg.prov];if(!S.cfg.key)throw new Error("Cole sua chave de API em Ajustes de IA (Groq, Gemini e OpenRouter têm plano gratuito).");
- const r=await fetch(P[0],{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+S.cfg.key},body:JSON.stringify({model:S.cfg.mod||P[1],messages:[{role:"system",content:"Você é roteirista e produtor audiovisual experiente. Responda em português do Brasil, em texto simples, sem Markdown."},{role:"user",content:p}]})});
- if(!r.ok)throw new Error("Erro "+r.status+": "+(await r.text()).slice(0,150));
- return (await r.json()).choices[0].message.content;
-}
-function ics(){
- const L2=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Estudio//PT"],st=new Date().toISOString().replace(/[-:]|\.\d+/g,"");
- S.events.forEach(e=>L2.push("BEGIN:VEVENT","UID:"+e.id+"@estudio","DTSTAMP:"+st,"DTSTART:"+e.date.replace(/-/g,"")+"T"+(e.time||"09:00").replace(":","")+"00","DURATION:PT2H","SUMMARY:"+e.tipo+": "+e.title+" ("+cn(e.cid)+")","END:VEVENT"));
- L2.push("END:VCALENDAR");dl("agenda.ics",L2.join("\r\n"),"text/calendar");
-}
-function dash(){
- const t=today(),up=S.events.filter(e=>e.date>=t&&!e.done).sort(byDate).slice(0,3);
- return '<div class="stats"'+(S.items.length?"":" hidden")+'>'+ST.map(s=>'<div class="stat"><b>'+S.items.filter(x=>x.status===s).length+'</b>'+s+'</div>').join("")+'</div>'+
- '<div class="quick"><button class="p" data-a="qr">Novo roteiro</button><button data-a="newe">Agendar</button><button data-a="newc">Novo cliente</button></div>'+
- (up.length?'<div class="bar"><h3>Próximos compromissos</h3></div>'+up.map(e=>evRow(e,true)).join(""):"");
-}
-function board(its){
- return '<div class="board">'+ST.map((s,k)=>{const l=its.filter(i=>i.status===s);
-  return '<div class="col"><h4>'+s+'<span>'+l.length+'</span></h4>'+l.map(i=>'<div class="kc"><b>'+esc(i.title)+'</b><div>'+(k>0?'<button data-a="mv" data-id="'+i.id+'" data-v="'+(k-1)+'" aria-label="Etapa anterior">‹</button>':"")+'<button data-a="edi" data-id="'+i.id+'">Abrir</button>'+(k<4?'<button class="p" data-a="mv" data-id="'+i.id+'" data-v="'+(k+1)+'" aria-label="Próxima etapa">›</button>':"")+'</div></div>').join("")+'</div>'}).join("")+'</div>';
-}
-const find=(k,id)=>S[k].find(x=>x.id===id);
-const A={
- back(){V.cid=null;render()},
- fab(){$("#fm").classList.toggle("on")},
- qr(){V.tab="gerador";V.cid=null;render();scrollTo(0,0)},
- vw(_,b){V.vw=b.dataset.v;render()},
- mv(id,b){find("items",id).status=ST[+b.dataset.v];save();render()},
- st(id,b){const i=find("items",id);i.status=b.dataset.v;save();const d=b.closest("details");d.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));const t=d.querySelector(".tag");t.textContent=i.status;t.className="tag s"+ST.indexOf(i.status)},
- openc(id){V.cid=id;render()},
- newc(){form("Novo cliente",CF,{},o=>{if(!o.name.trim())return toast("Informe o nome");const c={id:uid(),name:o.name.trim(),brief:o.brief};S.clients.push(c);V.cid=c.id;save();render()})},
- editc(id){const c=find("clients",id);form("Editar cliente",CF,c,o=>{if(o.name.trim())Object.assign(c,{name:o.name.trim(),brief:o.brief});save();render()})},
- delc(id){if(!confirm("Excluir o cliente e tudo que está dentro dele?"))return;S.clients=S.clients.filter(c=>c.id!==id);S.items=S.items.filter(i=>i.cid!==id);S.events=S.events.filter(e=>e.cid!==id);V.cid=null;save();render()},
- newi(cid){form("Novo conteúdo",IF,{tipo:"Ideia",status:"Ideia"},o=>{if(!o.title.trim())return toast("Informe o título");S.items.unshift({id:uid(),cid,...o});save();render()})},
- edi(id){const i=find("items",id);form("Editar conteúdo",IF,i,o=>{Object.assign(i,o);save();render()})},
- cpi(id){navigator.clipboard.writeText(find("items",id).body).then(()=>toast("Copiado"))},
- deli(id){if(confirm("Excluir este conteúdo?")){S.items=S.items.filter(i=>i.id!==id);save();render()}},
- newe(cid){if(!S.clients.length)return toast("Crie um cliente primeiro");form("Novo agendamento",EF(),{tipo:"Gravação",cid:cid||S.clients[0].id,date:today()},o=>{if(!o.title.trim()||!o.date)return toast("Informe título e data");S.events.push({id:uid(),done:false,...o});save();render()})},
- ede(id){const e=find("events",id);form("Editar agendamento",EF(),e,o=>{Object.assign(e,o);save();render()})},
- tg(id){const e=find("events",id);e.done=!e.done;save();render()},
- ics,
- uselib(i){V.g.f=LIB[i].n;V.tab="gerador";render();scrollTo(0,0)},
- goff(){const g=readG();g.out=offline(g);render()},
- async gai(){const g=readG(),c=S.clients.find(x=>x.id===g.c),f=LIB.find(x=>x.n===g.f);
-  g.out="Gerando com IA…";render();
-  try{g.out=await ai("Crie 5 ideias de vídeo e depois UM roteiro completo em duas colunas (IMAGEM e ÁUDIO), com lista de planos (shot list) e checklist de gravação.\nFormato: "+f.n+"\nDuração: "+(g.d||f.d)+"\nTom: "+g.t+"\nTema: "+(g.s||"livre, sugira ideias")+(c?"\nCliente: "+c.name+"\nBriefing do cliente: "+c.brief:""))}
-  catch(e){g.out="Erro: "+e.message}
-  render()},
- gcp(){navigator.clipboard.writeText(V.g.out).then(()=>toast("Copiado"))},
- gsv(){const g=readG();if(!g.c)return toast("Escolha um cliente acima");S.items.unshift({id:uid(),cid:g.c,tipo:"Roteiro",title:(g.s.trim()||g.f).slice(0,50),status:"Roteiro",body:g.out});save();toast("Salvo em "+cn(g.c))},
- bk(){dl("backup-estudio.json",JSON.stringify({...S,cfg:{...S.cfg,key:""}}),"application/json")}
+$("#outro").onclick=()=>{idx=(idx+1)%VERSOS.length;save("idx:"+chave,idx);mostrar()};
+$("#fav").onclick=()=>{
+  const [t,r]=VERSOS[idx];let fs=load("favs",[]);
+  fs=fs.some(f=>f.r===r)?fs.filter(f=>f.r!==r):[...fs,{t,r}];
+  save("favs",fs);mostrar();favoritos();
 };
-document.addEventListener("click",e=>{
- if(!e.target.closest("#fab"))$("#fm").classList.remove("on");const b=e.target.closest("[data-a],[data-t]");if(!b)return;
- if(b.dataset.t){readG();V.tab=b.dataset.t;V.cid=null;render();scrollTo(0,0);return}
- A[b.dataset.a](b.dataset.id,b);
-});
-document.addEventListener("change",async e=>{
- if(e.target.id!=="imp")return;
- try{const d=JSON.parse(await e.target.files[0].text());if(!confirm("Substituir todos os dados atuais pelo backup?"))return;
-  S.clients=d.clients||[];S.items=d.items||[];S.events=d.events||[];save();render();toast("Backup importado")}
- catch{toast("Arquivo de backup inválido")}
-});
-document.addEventListener("input",e=>{if(e.target.id!=="q")return;V.q=e.target.value;render();const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length)});
-$("#cfg").onclick=()=>form("Ajustes de IA",[{k:"prov",l:"Serviço",t:"select",o:[["groq","Groq"],["gemini","Google Gemini"],["openrouter","OpenRouter"]]},{k:"key",l:"Chave de API",t:"password"},{k:"mod",l:"Modelo (opcional)"}],S.cfg,o=>{Object.assign(S.cfg,{prov:o.prov,key:o.key.trim(),mod:o.mod.trim()});save();toast("Ajustes salvos")},"A chave fica só neste navegador. O gerador offline funciona sem chave.");
-render();
+$("#lerv").onclick=()=>{
+  const m=VERSOS[idx][1].match(/^(.+) (\d+):/),i=LIV.findIndex(l=>l.n===m[1]);
+  ir("biblia");ler(i,+m[2]);
+};
+function favoritos(){
+  const fs=load("favs",[]),el=$("#favs");el.innerHTML="";
+  if(!fs.length){el.innerHTML='<p class="soft">Nenhum favorito ainda. Toque em Favoritar no versículo do dia.</p>';return}
+  fs.forEach(f=>{
+    const d=document.createElement("div");d.className="item";
+    d.innerHTML='<div class="serif"><p style="margin:0 0 4px"></p><small></small></div><button class="x">Remover</button>';
+    d.querySelector("p").textContent="“"+f.t+"”";d.querySelector("small").textContent=f.r;
+    d.querySelector("button").onclick=()=>{save("favs",load("favs",[]).filter(x=>x.r!==f.r));favoritos();mostrar()};
+    el.appendChild(d);
+  });
+}
+
+// Plano de leitura (João)
+function plano(){
+  const f=load("lidos",[]),feitos=f.filter(x=>/^João \d+$/.test(x)).length;
+  const prox=[...Array(21)].map((_,i)=>i+1).find(i=>!f.includes("João "+i));
+  $("#lprog").textContent=feitos+" de 21 capítulos de João lidos";
+  $("#ller").hidden=$("#lok").hidden=!prox;
+  $("#lnome").textContent=prox?"João "+prox:"Plano concluído";
+  $("#ller").onclick=()=>{ir("biblia");ler(JOAO,prox)};
+  $("#lok").onclick=()=>{save("lidos",[...load("lidos",[]),"João "+prox]);plano()};
+}
+
+// Diário
+function diario(){
+  $("#nota").value=load("nota:"+chave,"");
+  const el=$("#antigas");el.innerHTML="";
+  let ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("nota:")&&k!=="nota:"+chave&&load(k,""))ks.push(k)}}catch(e){}
+  ks.sort().reverse();
+  if(!ks.length){el.innerHTML='<p class="soft">Suas anotações dos outros dias aparecem aqui.</p>';return}
+  ks.forEach(k=>{
+    const d=document.createElement("div");d.className="item";
+    const [a,m,dd]=k.slice(5).split("-");
+    d.innerHTML='<div><small></small><span></span></div>';
+    d.querySelector("small").textContent=dd+"/"+m+"/"+a;
+    d.querySelector("span").textContent=load(k,"");
+    el.appendChild(d);
+  });
+}
+$("#nota").oninput=e=>save("nota:"+chave,e.target.value);
+
+// Bíblia
+let tt=0,cur={i:0,c:1};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function vista(id){["lista","caps","leitor"].forEach(x=>$("#"+x).hidden=x!==id);window.scrollTo(0,0)}
+function livros(){
+  const el=$("#livros");el.innerHTML="";const q=norm($("#busca").value.trim());
+  LIV.forEach((l,i)=>{
+    if((i<39?0:1)!==tt&&!q)return;
+    if(q&&!norm(l.n).includes(q))return;
+    const b=document.createElement("button");b.className="livro";b.textContent=l.n;
+    b.onclick=()=>caps(i);el.appendChild(b);
+  });
+}
+$("#tat").onclick=()=>{tt=0;$("#tat").setAttribute("aria-pressed",true);$("#tnt").setAttribute("aria-pressed",false);livros()};
+$("#tnt").onclick=()=>{tt=1;$("#tnt").setAttribute("aria-pressed",true);$("#tat").setAttribute("aria-pressed",false);livros()};
+$("#busca").oninput=livros;
+function caps(i){
+  cur.i=i;$("#ctit").textContent=LIV[i].n;const g=$("#capg");g.innerHTML="";
+  for(let c=1;c<=LIV[i].c;c++){const b=document.createElement("button");b.textContent=c;b.onclick=()=>ler(i,c);g.appendChild(b)}
+  vista("caps");
+}
+$("#vlista").onclick=()=>vista("lista");
+$("#vcaps").onclick=()=>caps(cur.i);
+async function ler(i,c){
+  cur={i,c};const L=LIV[i];
+  $("#ltit").textContent=L.n+" "+c;$("#ltxt").textContent="Carregando…";vista("leitor");
+  try{
+    const r=await fetch("https://bible-api.com/"+encodeURIComponent(L.e+" "+c)+"?translation=almeida");
+    if(!r.ok)throw 0;const j=await r.json();
+    if(cur.i!==i||cur.c!==c)return;
+    const box=$("#ltxt");box.innerHTML="";
+    j.verses.forEach(v=>{const p=document.createElement("p"),s=document.createElement("sup");s.textContent=v.verse+" ";p.append(s,v.text.trim());box.appendChild(p)});
+  }catch(e){
+    const box=$("#ltxt");box.textContent="Não foi possível carregar o texto. Verifique a internet ou ";
+    const a=document.createElement("a");a.href="https://www.biblegateway.com/passage/?search="+encodeURIComponent(L.e+" "+c)+"&version=ARC";a.target="_blank";a.rel="noopener";a.style.color="var(--gold)";a.textContent="abra em outro site";box.appendChild(a);
+  }
+}
+$("#lant").onclick=()=>{let{i,c}=cur;if(c>1)ler(i,c-1);else if(i>0)ler(i-1,LIV[i-1].c)};
+$("#lprox").onclick=()=>{let{i,c}=cur;if(c<LIV[i].c)ler(i,c+1);else if(i<LIV.length-1)ler(i+1,1)};
+
+// Pregações (player dentro do app)
+function parse(u){const v=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/),l=u.match(/[?&]list=([\w-]+)/);return v||l?{id:v?v[1]:"",list:l?l[1]:""}:null}
+function tocar(p){
+  $("#player").hidden=false;
+  $("#yt").src=p.id?"https://www.youtube.com/embed/"+p.id+"?playsinline=1&rel=0"+(p.list?"&list="+p.list:""):"https://www.youtube.com/embed/videoseries?list="+p.list+"&playsinline=1";
+  $("#atual").textContent=p.n;$("#player").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function pregacoes(){
+  const L=load("vids",[]),el=$("#vlist");el.innerHTML="";
+  if(!L.length)el.innerHTML='<p class="soft">Nenhuma pregação salva ainda. Cole um link do YouTube abaixo.</p>';
+  L.forEach((p,i)=>{
+    const d=document.createElement("div");d.className="item";
+    const a=document.createElement("a");a.href="#";a.textContent=p.n;a.onclick=e=>{e.preventDefault();tocar(p)};
+    const b=document.createElement("button");b.className="x";b.textContent="Remover";
+    b.onclick=()=>{save("vids",load("vids",[]).filter((_,j)=>j!==i));pregacoes()};
+    d.append(a,b);el.appendChild(d);
+  });
+}
+$("#vadd").onclick=()=>{
+  const p=parse($("#vlink").value.trim());
+  if(!p){$("#verro").textContent="Link não reconhecido. Cole o link completo do YouTube.";return}
+  $("#verro").textContent="";p.n=$("#vnome").value.trim()||"Pregação "+(load("vids",[]).length+1);
+  save("vids",[...load("vids",[]),p]);$("#vlink").value="";$("#vnome").value="";pregacoes();tocar(p);
+};
+
+// Esboços
+let eid=null;
+function fechar(){$("#esbform").hidden=true;$("#esbnovo").hidden=false}
+function abrir(id){
+  const e=load("esb",[]).find(x=>x.id===id)||{};
+  eid=id;$("#et").value=e.t||"";$("#eb").value=e.b||"";$("#ep").value=e.p||"";$("#ea").value=e.a||"";
+  $("#esbform").hidden=false;$("#esbnovo").hidden=true;$("#et").focus();
+}
+function esbocos(){
+  const L=load("esb",[]),el=$("#esblist");el.innerHTML="";
+  if(!L.length)el.innerHTML='<p class="soft">Nenhum esboço ainda. Toque em Novo esboço.</p>';
+  L.forEach(e=>{
+    const d=document.createElement("div");d.className="item";
+    const a=document.createElement("a");a.href="#";
+    const t=document.createElement("span");t.textContent=e.t;const sm=document.createElement("small");sm.textContent=e.b||"";
+    a.append(t,sm);a.onclick=ev=>{ev.preventDefault();abrir(e.id)};
+    const b=document.createElement("button");b.className="x";b.textContent="Remover";
+    b.onclick=()=>{save("esb",load("esb",[]).filter(x=>x.id!==e.id));esbocos()};
+    d.append(a,b);el.appendChild(d);
+  });
+}
+$("#esbnovo").onclick=()=>abrir(null);
+$("#ecancel").onclick=fechar;
+$("#esalvar").onclick=()=>{
+  const o={id:eid||Date.now(),t:$("#et").value.trim()||"Sem título",b:$("#eb").value,p:$("#ep").value,a:$("#ea").value};
+  const L=load("esb",[]);save("esb",eid?L.map(x=>x.id===eid?o:x):[o,...L]);fechar();esbocos();
+};
+$("#ecopiar").onclick=()=>{
+  const t=$("#et").value+"\n"+$("#eb").value+"\n\n"+$("#ep").value+"\n\n"+$("#ea").value;
+  try{navigator.clipboard.writeText(t)}catch(e){}
+  $("#ecopiar").textContent="Copiado";setTimeout(()=>$("#ecopiar").textContent="Copiar texto",1500);
+};
+
+semana();mostrar();favoritos();plano();diario();livros();pregacoes();esbocos();
 </script>
 </body>
 </html>
