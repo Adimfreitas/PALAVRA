@@ -303,17 +303,23 @@ function caps(i){
 }
 $("#vlista").onclick=()=>vista("lista");
 $("#vcaps").onclick=()=>caps(cur.i);
+async function buscar(q){
+  const r=await fetch("https://bible-api.com/"+encodeURIComponent(q)+"?translation=almeida");
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok||!j.verses)throw new Error(j.error||("erro "+r.status));
+  return j;
+}
 async function ler(i,c){
   cur={i,c};const L=LIV[i];
   $("#ltit").textContent=L.n+" "+c;$("#ltxt").textContent="Carregando…";vista("leitor");
   try{
-    const r=await fetch("https://bible-api.com/"+encodeURIComponent(L.e+" "+c)+"?translation=almeida");
-    if(!r.ok)throw 0;const j=await r.json();
+    const j=await buscar(L.e==="Song of Solomon"?"sng"+c:L.e+" "+c);
     if(cur.i!==i||cur.c!==c)return;
     const box=$("#ltxt");box.innerHTML="";
     j.verses.forEach(v=>{const p=document.createElement("p"),s=document.createElement("sup");s.textContent=v.verse+" ";p.append(s,v.text.trim());box.appendChild(p)});
   }catch(e){
-    const box=$("#ltxt");box.textContent="Não foi possível carregar o texto. Verifique a internet ou ";
+    if(cur.i!==i||cur.c!==c)return;
+    const box=$("#ltxt");box.textContent="Não foi possível carregar o texto ("+(e&&e.message||"sem conexão")+"). Tente de novo ou ";
     const a=document.createElement("a");a.href="https://www.biblegateway.com/passage/?search="+encodeURIComponent(L.e+" "+c)+"&version=ARC";a.target="_blank";a.rel="noopener";a.style.color="var(--gold)";a.textContent="abra em outro site";box.appendChild(a);
   }
 }
